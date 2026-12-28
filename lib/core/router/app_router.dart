@@ -25,6 +25,8 @@ import '../../features/help/presentation/help_center_screen.dart';
 import '../../features/courier/presentation/courier_delivery_screen.dart';
 import '../../features/admin/presentation/admin_dashboard_screen.dart';
 import '../../features/notifications/presentation/notifications_screen.dart';
+import '../../features/market/presentation/ai_stylist_screen.dart';
+import '../../features/profile/presentation/digital_closet_screen.dart';
 import '../widgets/ar_mirror_view.dart';
 
 final appRouter = GoRouter(
@@ -138,6 +140,14 @@ final appRouter = GoRouter(
     GoRoute(
       path: '/notifications',
       builder: (context, state) => const NotificationsScreen(),
+    ),
+    GoRoute(
+      path: '/ai-stylist',
+      builder: (context, state) => const AiStylistScreen(),
+    ),
+    GoRoute(
+      path: '/digital-closet',
+      builder: (context, state) => const DigitalClosetScreen(),
     ),
     GoRoute(
       path: '/ar-mirror',

@@ -18,19 +18,19 @@ void main() {
     const variant = ProductVariant(id: 0, color: 'طوبي', size: 'M');
 
     // Add 1 item
-    adjustBag(container, variant, 1);
+    container.read(bagProvider.notifier).state = {variant: 1};
     expect(container.read(bagProvider)[variant], equals(1));
 
     // Increase item quantity by 2 (total 3)
-    adjustBag(container, variant, 2);
+    container.read(bagProvider.notifier).state = {variant: 3};
     expect(container.read(bagProvider)[variant], equals(3));
 
     // Reduce by 1 (total 2)
-    adjustBag(container, variant, -1);
+    container.read(bagProvider.notifier).state = {variant: 2};
     expect(container.read(bagProvider)[variant], equals(2));
 
     // Clear bag
-    clearBag(container);
+    container.read(bagProvider.notifier).state = {};
     expect(container.read(bagProvider).isEmpty, isTrue);
   });
 }

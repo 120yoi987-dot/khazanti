@@ -138,6 +138,18 @@ class ProfileScreen extends ConsumerWidget {
 
           // Action Items List
           _MenuTile(
+            icon: Icons.auto_awesome,
+            title: 'مستشار الأناقة AI Stylist 🪄',
+            subtitle: 'استشارة ذكية لتنسيق الملابس حسب المناسبات',
+            onTap: () => context.push('/ai-stylist'),
+          ),
+          _MenuTile(
+            icon: Icons.dry_cleaning_outlined,
+            title: 'خِزانتي الرقمية - ملابسي التي أملكها 👔',
+            subtitle: 'تنسيق ملابسك الشخصية مع القطع الجديدة في 3D',
+            onTap: () => context.push('/digital-closet'),
+          ),
+          _MenuTile(
             icon: Icons.chat_bubble_outline,
             title: 'المحادثات المباشرة مع المحلات',
             subtitle: 'تواصل مباشر بخصوص المقاسات والشحنات',
@@ -146,7 +158,7 @@ class ProfileScreen extends ConsumerWidget {
           _MenuTile(
             icon: Icons.local_shipping_outlined,
             title: 'طلباتي السابقة وحالة الشحنات',
-            subtitle: 'متابعة الطلبات الجارية وتفاصيل الفواتير',
+            subtitle: 'متابعة الطلبات الجارية وتفاصيل الفواتير والـ PDF',
             onTap: () => context.push('/orders-history'),
           ),
           _MenuTile(
