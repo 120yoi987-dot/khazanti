@@ -3,6 +3,7 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import '../../../core/theme/app_colors.dart';
 import '../../basket/domain/order_model.dart';
 import '../../basket/providers/orders_provider.dart';
+import 'order_invoice_dialog.dart';
 
 class OrdersHistoryScreen extends ConsumerWidget {
   const OrdersHistoryScreen({super.key});
@@ -65,9 +66,18 @@ class OrdersHistoryScreen extends ConsumerWidget {
                         children: [
                           Text('المبلغ الإجمالي: ${order.totalAmount.toInt()} ₪',
                               style: const TextStyle(fontWeight: FontWeight.bold, fontSize: 16, color: AppColors.ink)),
-                          Chip(
-                            backgroundColor: step == 3 ? Colors.green.shade100 : AppColors.gold,
-                            label: Text(statusText, style: const TextStyle(fontWeight: FontWeight.bold, fontSize: 12)),
+                          Row(
+                            children: [
+                              IconButton(
+                                tooltip: 'عرض وتصدير الفاتورة',
+                                icon: const Icon(Icons.receipt_long, color: AppColors.ink),
+                                onPressed: () => showOrderInvoiceDialog(context, order),
+                              ),
+                              Chip(
+                                backgroundColor: step == 3 ? Colors.green.shade100 : AppColors.gold,
+                                label: Text(statusText, style: const TextStyle(fontWeight: FontWeight.bold, fontSize: 12)),
+                              ),
+                            ],
                           ),
                         ],
                       ),
