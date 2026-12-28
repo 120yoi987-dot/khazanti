@@ -6,6 +6,7 @@ import '../../../core/widgets/human_mannequin_painter.dart';
 import '../../market/domain/product.dart';
 import '../../market/providers/market_providers.dart';
 import '../providers/fitting_provider.dart';
+import 'outfit_voting_dialog.dart';
 
 class VirtualFittingScreen extends ConsumerStatefulWidget {
   final int? initialProductId;
@@ -31,6 +32,13 @@ class _VirtualFittingScreenState extends ConsumerState<VirtualFittingScreen> {
       appBar: AppBar(
         title: const Text('غرفة القياس 3D المجسم البشري'),
         actions: [
+          IconButton(
+            tooltip: 'تصويت الأصدقاء للإطلالة 🗳️',
+            icon: const Icon(Icons.how_to_vote_outlined),
+            onPressed: () {
+              showOutfitVotingDialog(context, 'طقم كاجوال 3D');
+            },
+          ),
           IconButton(
             tooltip: 'مسح كاميرا النقشة 📷',
             icon: const Icon(Icons.camera_alt_outlined),

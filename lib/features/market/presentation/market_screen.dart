@@ -6,6 +6,7 @@ import '../../../core/theme/app_colors.dart';
 import '../../../core/widgets/app_walkthrough_overlay.dart';
 import '../../../core/widgets/bag_button.dart';
 import '../../../core/widgets/garment_painter.dart';
+import '../../../core/widgets/voice_assistant_dialog.dart';
 import '../domain/product.dart';
 import '../providers/market_providers.dart';
 
@@ -130,9 +131,23 @@ class _MarketScreenState extends ConsumerState<MarketScreen> {
                       fillColor: AppColors.stone,
                       hintText: 'ابحث عن قطعة أو محل...',
                       prefixIcon: const Icon(Icons.search),
-                      suffixIcon: IconButton(
-                        icon: const Icon(Icons.tune),
-                        onPressed: () => _showFilterModal(context),
+                      suffixIcon: Row(
+                        mainAxisSize: MainAxisSize.min,
+                        children: [
+                          IconButton(
+                            tooltip: 'البحث الصوتي الذكي 🎙️',
+                            icon: const Icon(Icons.mic, color: AppColors.ink),
+                            onPressed: () {
+                              showVoiceAssistantDialog(context, (query) {
+                                setState(() => _searchQuery = query);
+                              });
+                            },
+                          ),
+                          IconButton(
+                            icon: const Icon(Icons.tune),
+                            onPressed: () => _showFilterModal(context),
+                          ),
+                        ],
                       ),
                     ),
                   ),
